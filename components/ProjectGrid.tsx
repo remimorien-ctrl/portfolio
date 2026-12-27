@@ -20,6 +20,8 @@ type Props = {
 /** Somme des formats (largeur / hauteur) à partir de laquelle une ligne est pleine : deux horizontales, ou une horizontale et une verticale. */
 const ROW_TARGET = 2.4;
 const ROW_MAX_ITEMS = 3;
+/** Format d'une ligne de deux horizontales : sert d'étalon pour ne pas agrandir une ligne isolée. */
+const ROW_FULL = 3.2;
 
 /**
  * Lignes justifiées : on remplit chaque ligne dans l'ordre d'affichage jusqu'à ROW_TARGET.
@@ -75,8 +77,14 @@ export function ProjectGrid({ lang, projects, filters, allLabel, emptyLabel, ini
         <div className="project-grid">
           {rows.map((row) => {
             const total = row.reduce((s, p) => s + cardRatio(p), 0);
+            // Seule ligne et trop courte (un filtre avec un seul projet) : taille normale, pas pleine largeur.
+            const alone = rows.length === 1 && total < ROW_TARGET;
             return (
-              <div className="project-row" key={row[0].slug}>
+              <div
+                className="project-row"
+                key={row[0].slug}
+                style={alone ? { maxWidth: `${(total / ROW_FULL) * 100}%` } : undefined}
+              >
                 {row.map((p) => (
                   <ProjectCard key={p.slug} project={p} lang={lang} share={(cardRatio(p) / total) * 100} />
                 ))}
