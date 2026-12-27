@@ -17,10 +17,12 @@ type Social = {
  * Showreel en fond de l'accueil, lu en boucle et sans le son.
  * - "file" : fichier MP4 dans /public (le plus fiable : pas de logo ni de boutons de lecteur)
  * - "vimeo" : vidéo Vimeo en mode arrière-plan
+ * `full` : version complète avec le son, ouverte par le bouton « Voir la bande démo ».
  */
-export type Showreel =
+export type Showreel = (
   | { kind: "file"; src: string; poster?: string }
-  | { kind: "vimeo"; id: string };
+  | { kind: "vimeo"; id: string }
+) & { full?: { src: string; poster?: string } };
 
 type Site = {
   firstName: string;
@@ -69,6 +71,13 @@ export const site: Site = {
   availability: {
     fr: "Disponible · CDI",
     en: "Open to full-time roles",
+  },
+  showreel: {
+    // Extrait muet de la bande démo (images seules, sans les titres) qui tourne dans le logo.
+    kind: "file",
+    src: "/showreel/showreel-boucle.mp4",
+    poster: "/showreel/showreel-boucle.webp",
+    full: { src: "/showreel/showreel-remi-morien.mp4", poster: "/showreel/showreel-remi-morien.webp" },
   },
   // CV en français uniquement pour l'instant : le bouton est masqué sur la version anglaise.
   cv: { fr: "/cv-remi-morien.pdf" },

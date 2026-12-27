@@ -4,6 +4,7 @@ import { faArrowDown, faDownload } from "@fortawesome/free-solid-svg-icons";
 import { getDictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import { site, type Showreel } from "@/lib/site";
+import { ShowreelPlayer } from "@/components/ShowreelPlayer";
 
 function ShowreelVideo({ showreel }: { showreel: Showreel }) {
   if (showreel.kind === "file") {
@@ -67,7 +68,15 @@ export function Hero({ lang }: { lang: Locale }) {
         <div className="hero-side">
           <p>{site.role[lang]}</p>
           <div className="hero-actions">
-            <Link href="#work" className="button button-primary">
+            {site.showreel?.full && (
+              <ShowreelPlayer
+                src={site.showreel.full.src}
+                poster={site.showreel.full.poster}
+                label={dict.hero.watchReel}
+                closeLabel={dict.hero.closeReel}
+              />
+            )}
+            <Link href="#work" className={site.showreel?.full ? "button button-ghost" : "button button-primary"}>
               {dict.hero.seeWork} <FontAwesomeIcon icon={faArrowDown} />
             </Link>
             {cv && (

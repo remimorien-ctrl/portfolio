@@ -10,6 +10,8 @@ const fr = {
     contact: "Contact",
   },
   hero: {
+    watchReel: "Voir la bande démo",
+    closeReel: "Fermer la bande démo",
     seeWork: "Voir mes projets",
     downloadCv: "Télécharger mon CV",
   },
@@ -73,6 +75,8 @@ const en: Dictionary = {
     contact: "Contact",
   },
   hero: {
+    watchReel: "Watch the showreel",
+    closeReel: "Close the showreel",
     seeWork: "See my work",
     downloadCv: "Download my resume",
   },
