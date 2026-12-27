@@ -1290,6 +1290,8 @@ h3 {
 
   .project-row {
     flex-direction: column;
+    /* la limite de largeur d'une ligne isolée ne s'applique pas sur téléphone */
+    max-width: none !important;
   }
 
   .project-card {
