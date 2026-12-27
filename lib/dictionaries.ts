@@ -20,9 +20,12 @@ const fr = {
     intro: "Une sélection de mes réalisations en vidéo, photo et motion design.",
     all: "Tous",
     empty: "Aucun projet dans cette catégorie pour le moment.",
+    showAll: "Voir les {n} autres projets",
   },
   about: {
     title: "Moi",
+    description:
+      "Parcours, compétences et contact de Rémi Morien, vidéaste, photographe et motion designer à Paris : 6 ans d'expérience, de l'idée au montage final.",
   },
   experience: {
     title: "Parcours",
@@ -85,9 +88,12 @@ const en: Dictionary = {
     intro: "A selection of my video, photography and motion design work.",
     all: "All",
     empty: "No projects in this category yet.",
+    showAll: "See {n} more projects",
   },
   about: {
     title: "About",
+    description:
+      "Experience, skills and contact for Rémi Morien, filmmaker, photographer and motion designer in Paris: 6 years' experience, from the first idea to the final cut.",
   },
   experience: {
     title: "Experience",

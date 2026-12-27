@@ -387,7 +387,12 @@ h3 {
   border-bottom: 1px solid var(--ligne);
 }
 
-/* Projets : grandes vignettes décalées */
+.section-title h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: -0.03em;
+}
+
+/* Projets : filtres et lignes de vignettes */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -419,31 +424,34 @@ h3 {
   color: var(--encre);
 }
 
+/* Lignes justifiées : chaque vignette prend une largeur proportionnelle à son format,
+   donc toutes les vignettes d'une ligne ont la même hauteur et la ligne est pleine. */
 .project-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  align-items: start;
-  gap: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.project-row {
+  display: flex;
+  gap: 24px;
 }
 
 .project-card {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  flex: var(--ratio, 1.6) 1 0;
+  min-width: 0;
+  aspect-ratio: var(--ratio, 1.6);
   border-radius: var(--coin);
   overflow: hidden;
   background: var(--encre-3);
-  /* Largeur calculée par ProjectGrid (lignes de 12 colonnes) */
-  grid-column: span var(--span, 6);
 }
 
-.project-card-shifted {
-  margin-top: 96px;
-}
-
-/* Vidéos verticales (Shorts, Reels) : vignette en portrait */
-.project-card-vertical {
-  aspect-ratio: 4 / 5;
+.show-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
 }
 
 .project-card-vertical .project-card-media img {
@@ -1256,19 +1264,39 @@ h3 {
     gap: 56px;
   }
 
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-card,
-  .project-card:nth-child(n) {
-    grid-column: auto;
-    margin-top: 0;
-  }
 }
 
 /* Mobile */
 @media (max-width: 600px) {
+  /* Les 5 liens du menu tiennent sur une ligne, sans défilement caché */
+  .site-nav ul {
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .site-nav a {
+    font-size: 14px;
+  }
+
+  @media (max-width: 360px) {
+    .site-nav ul {
+      gap: 8px;
+    }
+
+    .site-nav a {
+      font-size: 13px;
+    }
+  }
+
+  .project-row {
+    flex-direction: column;
+  }
+
+  .project-card {
+    flex: none;
+    width: 100%;
+  }
+
   .container {
     padding: 0 16px;
   }

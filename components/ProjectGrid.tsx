@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { LocalizedProject, ProjectCategory } from "@/lib/projects";
-import { ProjectCard } from "./ProjectCard";
+import { cardRatio, ProjectCard } from "./ProjectCard";
 
 type Props = {
   lang: Locale;
@@ -11,48 +11,48 @@ type Props = {
   filters: { value: ProjectCategory; label: string }[];
   allLabel: string;
   emptyLabel: string;
+  /** Nombre de projets affichés avant le bouton « Voir tous les projets » (vue « Tous » seulement). */
+  initialCount: number;
+  /** Texte du bouton ; « {n} » est remplacé par le nombre de projets masqués. */
+  showAllLabel: string;
 };
 
-type Layout = { span: number; shifted?: boolean };
-
-const isVertical = (p: LocalizedProject) => !!p.cover && p.cover.height > p.cover.width;
+/** Somme des formats (largeur / hauteur) à partir de laquelle une ligne est pleine : deux horizontales, ou une horizontale et une verticale. */
+const ROW_TARGET = 2.4;
+const ROW_MAX_ITEMS = 3;
 
 /**
- * Largeur de chaque vignette sur la grille de 12 colonnes, ligne par ligne :
- * 3 verticales (4 + 4 + 4), une verticale et une horizontale (4 + 8),
- * ou deux horizontales décalées (7 + 5 / 5 + 7). Les hauteurs s'alignent ainsi d'elles-mêmes.
+ * Lignes justifiées : on remplit chaque ligne dans l'ordre d'affichage jusqu'à ROW_TARGET.
+ * Une dernière ligne trop courte est rattachée à la précédente pour ne jamais laisser de vide.
  */
-function computeLayout(list: LocalizedProject[]): Layout[] {
-  const out: Layout[] = [];
-  let pair = 0;
-  for (let i = 0; i < list.length; ) {
-    const v = list.slice(i, i + 3).map(isVertical);
-    if (v[0] && v[1] && v[2]) {
-      out.push({ span: 4 }, { span: 4 }, { span: 4 });
-      i += 3;
-    } else if (v[0] !== v[1] && i + 1 < list.length) {
-      out.push({ span: v[0] ? 4 : 8 }, { span: v[1] ? 4 : 8 });
-      i += 2;
-    } else if (v[0] && v[1]) {
-      out.push({ span: 4 }, { span: 4 });
-      i += 2;
-    } else if (i + 1 < list.length) {
-      const first = pair++ % 2 === 0 ? 7 : 5;
-      out.push({ span: first }, { span: 12 - first, shifted: true });
-      i += 2;
-    } else {
-      out.push({ span: v[0] ? 4 : 7 });
-      i += 1;
+function toRows(list: LocalizedProject[]): LocalizedProject[][] {
+  const rows: LocalizedProject[][] = [];
+  let row: LocalizedProject[] = [];
+  let sum = 0;
+  for (const p of list) {
+    row.push(p);
+    sum += cardRatio(p);
+    if (sum >= ROW_TARGET || row.length === ROW_MAX_ITEMS) {
+      rows.push(row);
+      row = [];
+      sum = 0;
     }
   }
-  return out;
+  if (row.length) {
+    if (rows.length && sum < ROW_TARGET) rows[rows.length - 1].push(...row);
+    else rows.push(row);
+  }
+  return rows;
 }
 
 // Filtrage côté navigateur : la liste complète est déjà dans le HTML statique.
-export function ProjectGrid({ lang, projects, filters, allLabel, emptyLabel }: Props) {
+export function ProjectGrid({ lang, projects, filters, allLabel, emptyLabel, initialCount, showAllLabel }: Props) {
   const [active, setActive] = useState<ProjectCategory | null>(null);
-  const visible = active ? projects.filter((p) => p.category === active) : projects;
-  const layout = computeLayout(visible);
+  const [expanded, setExpanded] = useState(false);
+  const filtered = active ? projects.filter((p) => p.category === active) : projects;
+  const limited = !active && !expanded && filtered.length > initialCount;
+  const visible = limited ? filtered.slice(0, initialCount) : filtered;
+  const rows = toRows(visible);
 
   return (
     <>
@@ -73,12 +73,26 @@ export function ProjectGrid({ lang, projects, filters, allLabel, emptyLabel }: P
       </div>
       {visible.length > 0 ? (
         <div className="project-grid">
-          {visible.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} lang={lang} layout={layout[i]} />
-          ))}
+          {rows.map((row) => {
+            const total = row.reduce((s, p) => s + cardRatio(p), 0);
+            return (
+              <div className="project-row" key={row[0].slug}>
+                {row.map((p) => (
+                  <ProjectCard key={p.slug} project={p} lang={lang} share={(cardRatio(p) / total) * 100} />
+                ))}
+              </div>
+            );
+          })}
         </div>
       ) : (
         <p className="muted">{emptyLabel}</p>
+      )}
+      {limited && (
+        <div className="show-all">
+          <button type="button" className="button button-ghost" onClick={() => setExpanded(true)}>
+            {showAllLabel.replace("{n}", String(filtered.length - initialCount))}
+          </button>
+        </div>
       )}
     </>
   );

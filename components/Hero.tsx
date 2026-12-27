@@ -4,22 +4,12 @@ import { faArrowDown, faDownload } from "@fortawesome/free-solid-svg-icons";
 import { getDictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import { site, type Showreel } from "@/lib/site";
+import { ShowreelBackground } from "@/components/ShowreelBackground";
 import { ShowreelPlayer } from "@/components/ShowreelPlayer";
 
 function ShowreelVideo({ showreel }: { showreel: Showreel }) {
   if (showreel.kind === "file") {
-    return (
-      <video
-        className="window-media"
-        src={showreel.src}
-        poster={showreel.poster}
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      />
-    );
+    return <ShowreelBackground src={showreel.src} poster={showreel.poster} />;
   }
   return (
     <iframe

@@ -1,3 +1,4 @@
+import { ContactSection } from "@/components/ContactSection";
 import { Hero } from "@/components/Hero";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { SectionTitle } from "@/components/SectionTitle";
@@ -25,9 +26,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               .map((c) => ({ value: c, label: categoryLabels[c][lang] }))}
             allLabel={dict.work.all}
             emptyLabel={dict.work.empty}
+            initialCount={12}
+            showAllLabel={dict.work.showAll}
           />
         </div>
       </section>
+
+      <ContactSection lang={lang} />
     </>
   );
 }

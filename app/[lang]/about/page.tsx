@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDownload, faEnvelope, faLocationDot, faPhone } from "@fortawesome/free-solid-svg-icons";
+import { ContactSection } from "@/components/ContactSection";
 import { SectionTitle } from "@/components/SectionTitle";
 import { SkillBar } from "@/components/SkillBar";
 import { Timeline } from "@/components/Timeline";
 import { getDictionary } from "@/lib/dictionaries";
 import { alternates, getLang } from "@/lib/i18n";
 import { about, experiences, extras, gear, gearNote, skills, software, timeline, trackLabels } from "@/lib/profile";
-import { activeSocials, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const lang = await getLang(params);
   return {
     title: getDictionary(lang).about.title,
+    description: getDictionary(lang).about.description,
     alternates: alternates(lang, "/about"),
   };
 }
@@ -23,13 +23,12 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   const lang = await getLang(params);
   const dict = getDictionary(lang);
   const headline = about.headline[lang];
-  const cv = site.cv?.[lang];
 
   return (
     <>
       <section id="about" className="section">
         <div className="container">
-          <SectionTitle>{dict.about.title}</SectionTitle>
+          <SectionTitle as="h1">{dict.about.title}</SectionTitle>
           <div className="about-layout">
             <div>
               <p className="headline">
@@ -124,55 +123,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
       </section>
 
-      <section id="contact" className="section section-encre">
-        <div className="container contact">
-          <div>
-            <h2 className="contact-title">
-              {dict.contact.title}
-              <span className="dot">.</span>
-            </h2>
-            <p className="lead">{dict.contact.intro}</p>
-            <div className="hero-actions">
-              <a href={`mailto:${site.email}`} className="button button-primary">
-                <FontAwesomeIcon icon={faEnvelope} /> {site.email}
-              </a>
-              {cv && (
-                <a href={cv} className="button button-ghost" download>
-                  <FontAwesomeIcon icon={faDownload} /> {dict.contact.downloadCv}
-                </a>
-              )}
-            </div>
-          </div>
-          <dl className="contact-details">
-            <div>
-              <dt>{dict.contact.location}</dt>
-              <dd>
-                <FontAwesomeIcon icon={faLocationDot} /> {site.location[lang]}
-              </dd>
-            </div>
-            {site.phone && (
-              <div>
-                <dt>{dict.contact.phone}</dt>
-                <dd>
-                  <a href={`tel:${site.phone.replace(/\s/g, "")}`}>
-                    <FontAwesomeIcon icon={faPhone} /> {site.phone}
-                  </a>
-                </dd>
-              </div>
-            )}
-            {activeSocials.map((s) => (
-              <div key={s.label}>
-                <dt>{s.label}</dt>
-                <dd>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">
-                    <FontAwesomeIcon icon={s.icon} /> {s.url.replace(/^https?:\/\/(www\.)?/, "")}
-                  </a>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <ContactSection lang={lang} />
     </>
   );
 }
