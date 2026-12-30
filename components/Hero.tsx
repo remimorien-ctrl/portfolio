@@ -24,8 +24,8 @@ function ShowreelVideo({ showreel }: { showreel: Showreel }) {
 }
 
 /**
- * Le logo à l'échelle de l'écran : le carré devient une fenêtre où joue le showreel,
- * et le trait blanc du R passe par-dessus. Les positions reprennent celles du logo.
+ * Le logo à l'échelle de l'écran : le showreel remplit toute la page, le trait blanc du R
+ * passe par-dessus, puis un voile sombre et enfin le nom et les boutons.
  */
 export function Hero({ lang }: { lang: Locale }) {
   const dict = getDictionary(lang);
@@ -33,14 +33,13 @@ export function Hero({ lang }: { lang: Locale }) {
 
   return (
     <section className="hero">
-      <div className="hero-logo" aria-hidden="true">
-        <div className="window">
-          {site.showreel ? <ShowreelVideo showreel={site.showreel} /> : <div className="window-film" />}
-          <div className="window-braise" />
-        </div>
-        {/* eslint-disable-next-line @next/next/no-img-element -- SVG décoratif, pas besoin d'optimisation */}
-        <img className="hero-r" src="/r-trait.svg" alt="" />
+      <div className="window" aria-hidden="true">
+        {site.showreel ? <ShowreelVideo showreel={site.showreel} /> : <div className="window-film" />}
+        <div className="window-braise" />
       </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- SVG décoratif, pas besoin d'optimisation */}
+      <img className="hero-r" src="/r-trait.svg" alt="" aria-hidden="true" />
+      <div className="hero-voile" aria-hidden="true" />
 
       <div className="hero-text">
         <div>

@@ -73,10 +73,10 @@ export const site: Site = {
     en: "Open to full-time roles",
   },
   showreel: {
-    // Extrait muet de la bande démo (images seules, sans les titres) qui tourne dans le logo.
+    // Extrait muet de la bande démo (images seules, sans les titres), en fond plein écran de l'accueil.
     kind: "file",
-    src: "/showreel/showreel-boucle.mp4",
-    poster: "/showreel/showreel-boucle.webp",
+    src: "/showreel/showreel-fond.mp4",
+    poster: "/showreel/showreel-fond.webp",
     full: { src: "/showreel/showreel-remi-morien.mp4", poster: "/showreel/showreel-remi-morien.webp" },
   },
   // CV en français uniquement pour l'instant : le bouton est masqué sur la version anglaise.
