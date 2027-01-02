@@ -451,32 +451,6 @@ const allProjects: Project[] = [
     cover: ytCover("urMrgJgsvWA", { fr: "Bref. J'ai essayé d'entreprendre seul", en: "Bref. I tried to go it alone" }),
   },
   {
-    slug: "team-building-2026",
-    title: { fr: "Olympiades – Team Building 2026", en: "Olympics – Team Building 2026" },
-    category: "video",
-    year: 2026,
-    client: "Avenir Rénovations",
-    role: ROLE_VIDEO,
-    summary: {
-      fr: "Six équipes, une coupe : le film des Olympiades internes, en moins de trois minutes.",
-      en: "Six teams, one trophy: the film of the company's own Olympics, in under three minutes.",
-    },
-    description: {
-      fr: [
-        "Une journée en forêt, six équipes de couleurs différentes et des épreuves peu sérieuses : Wipe-Out, duel à l'élastique, combats de sumos, baby-foot humain. Le film devait garder l'énergie de la journée et l'esprit d'équipe.",
-        "J'ai filmé au milieu du jeu, caméra à la main, en passant d'une épreuve à l'autre pour saisir les chutes, les encouragements et les fous rires.",
-        "Chaque équipe a droit à sa présentation, façon générique de compétition, avec son nom en grand derrière elle, entre les arbres. Le montage est rapide et la musique mène la danse.",
-      ],
-      en: [
-        "A day in the forest, six teams in different colours and not-so-serious events: Wipe-Out, bungee run, sumo fights, human table football. The film had to keep the energy and team spirit of the day.",
-        "I filmed from inside the action, handheld, moving from one event to the next to catch the falls, the cheering and the laughter.",
-        "Each team gets its own introduction, like the opening of a sports competition, with its name in large letters behind it among the trees. The edit is fast and driven by the music.",
-      ],
-    },
-    video: yt("FJoqlLjhd8M"),
-    cover: ytCover("FJoqlLjhd8M", { fr: "Olympiades Avenir Rénovations", en: "Avenir Rénovations Olympics" }),
-  },
-  {
     slug: "en-avant-lequipe-animateurs",
     title: { fr: "En avant l'équipe ! – Les animateurs", en: "En avant l'équipe ! – The network coaches" },
     category: "video",
@@ -759,7 +733,6 @@ const DISPLAY_ORDER = [
   "facecam-entreprendre",
   "convention-2023-10-ans",
   "bref-entreprendre-seul",
-  "team-building-2026",
   "saint-malo",
   "en-avant-lequipe-animateurs",
 ];

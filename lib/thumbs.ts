@@ -14,8 +14,8 @@ export const thumbs: Record<string, { src: string; width: number; height: number
   "convention-2024-paris": { src: "/thumbs/convention-2024-paris.webp", width: 1600, height: 1000 },
   "convention-2026-marrakech": { src: "/thumbs/convention-2026-marrakech.webp", width: 1600, height: 1000 },
   "en-avant-lequipe-animateurs": { src: "/thumbs/en-avant-lequipe-animateurs.webp", width: 1600, height: 1000 },
-  "facecam-entreprendre": { src: "/thumbs/facecam-entreprendre-v2.webp", width: 1080, height: 1350 },
-  "franchise-expo-paris-2026": { src: "/thumbs/franchise-expo-paris-2026-v2.webp", width: 1600, height: 1000 },
+  "facecam-entreprendre": { src: "/thumbs/facecam-entreprendre-v3.webp", width: 1080, height: 1350 },
+  "franchise-expo-paris-2026": { src: "/thumbs/franchise-expo-paris-2026-v3.webp", width: 1600, height: 1000 },
   "franchising-belgium-2026": { src: "/thumbs/franchising-belgium-2026.webp", width: 1600, height: 1000 },
   "generique-avenir-tv": { src: "/thumbs/generique-avenir-tv.webp", width: 1600, height: 1000 },
   "mais-cest-qui": { src: "/thumbs/mais-cest-qui.webp", width: 1080, height: 1350 },
@@ -27,5 +27,4 @@ export const thumbs: Record<string, { src: string; width: number; height: number
   "saint-malo": { src: "/thumbs/saint-malo.webp", width: 1600, height: 1000 },
   "salon-du-bourget": { src: "/thumbs/salon-du-bourget.webp", width: 1600, height: 1000 },
   "soyons-franchises": { src: "/thumbs/soyons-franchises.webp", width: 1080, height: 1350 },
-  "team-building-2026": { src: "/thumbs/team-building-2026-v2.webp", width: 1600, height: 1000 },
 };
