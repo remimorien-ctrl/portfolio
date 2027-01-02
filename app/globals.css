@@ -509,24 +509,6 @@ h3 {
   transform: scale(1.05);
 }
 
-/* Le petit bloc Braise du logo apparaît dans le coin au survol */
-.project-card::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 0;
-  height: 0;
-  background: var(--braise);
-  border-radius: 14px 0 0 0;
-  transition: width 0.35s ease, height 0.35s ease;
-}
-
-.project-card:hover::after {
-  width: 18%;
-  height: 22%;
-}
-
 .project-card-info {
   position: absolute;
   inset: auto 0 0 0;
@@ -537,6 +519,15 @@ h3 {
   gap: 16px;
   padding: 24px;
   background: linear-gradient(transparent, rgb(30 22 17 / 0.92));
+}
+
+/* Le titre s'arrête avant le bloc Braise de la miniature */
+.project-card-info > div {
+  max-width: 64%;
+}
+
+.project-card-vertical .project-card-info > div {
+  max-width: 56%;
 }
 
 .project-card-info h3 {

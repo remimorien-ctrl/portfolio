@@ -1,4 +1,5 @@
 import { albums } from "./albums";
+import { thumbs } from "./thumbs";
 import type { Locale, Localized } from "./i18n";
 
 export const categories = ["video", "photo", "motion"] as const;
@@ -794,7 +795,7 @@ export function localizeProject(p: Project, lang: Locale) {
     categoryLabel: categoryLabels[p.category][lang],
     year: p.year,
     summary: p.summary[lang],
-    cover: p.cover && { ...p.cover, alt: p.cover.alt[lang] },
+    cover: p.cover && { ...p.cover, ...thumbs[p.slug], alt: p.cover.alt[lang] },
   };
 }
 
